@@ -1,6 +1,6 @@
 # Droidferry
 
-Android file transfer for Mac. Android Studio's Device Explorer, without Android Studio.
+Android file transfer for Mac.
 
 - Drop files on the menu bar icon to send them to the phone's Downloads folder
 - Drag recent screenshots, recordings and downloads out to your Mac
