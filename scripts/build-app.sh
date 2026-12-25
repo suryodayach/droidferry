@@ -17,8 +17,8 @@ cat > "$app/Contents/Info.plist" <<P
 <key>CFBundleExecutable</key><string>Droidferry</string>
 <key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>${VERSION:-0.1.0}</string>
-<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleShortVersionString</key><string>${VERSION:-0.1.1}</string>
+<key>CFBundleVersion</key><string>2</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>NSHighResolutionCapable</key><true/>
 <key>NSDownloadsFolderUsageDescription</key><string>Droidferry saves files from your phone here.</string>
@@ -31,7 +31,7 @@ strip -S "$app/Contents/MacOS/Droidferry"
 codesign --force --options runtime --sign "${SIGN_IDENTITY:--}" "$app"
 echo "Built $app"
 if [ "${ZIP:-0}" = 1 ]; then
-  zip="dist/Droidferry-${VERSION:-0.1.0}.zip"
+  zip="dist/Droidferry-${VERSION:-0.1.1}.zip"
   rm -f "$zip"; ditto -c -k --keepParent "$app" "$zip"
   echo "Built $zip"
 fi
