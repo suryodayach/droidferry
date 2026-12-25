@@ -26,6 +26,8 @@ cat > "$app/Contents/Info.plist" <<P
 <key>NSDocumentsFolderUsageDescription</key><string>Droidferry copies files between your phone and Documents.</string>
 </dict></plist>
 P
+# Debug info names the folders of whoever built it.
+strip -S "$app/Contents/MacOS/Droidferry"
 codesign --force --options runtime --sign "${SIGN_IDENTITY:--}" "$app"
 echo "Built $app"
 if [ "${ZIP:-0}" = 1 ]; then
