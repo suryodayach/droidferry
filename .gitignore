@@ -1,0 +1,9 @@
+.build/
+dist/
+.DS_Store
+.swiftpm/
+
+# Personal media kept next to the project
+/*.mp4
+/*.mov
+/*.jpg

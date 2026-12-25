@@ -1,0 +1,35 @@
+#!/bin/bash
+# Builds dist/Droidferry.app. UNIVERSAL=1 adds Intel. ZIP=1 also makes a file to share. SIGN_IDENTITY signs for distribution.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+flags=(-c release); [ "${UNIVERSAL:-0}" = 1 ] && flags+=(--arch arm64 --arch x86_64)
+swift build "${flags[@]}" --product Droidferry
+app=dist/Droidferry.app
+rm -rf "$app"; mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
+cp Resources/AppIcon.icns "$app/Contents/Resources/"
+cp "$(swift build "${flags[@]}" --show-bin-path)/Droidferry" "$app/Contents/MacOS/"
+cat > "$app/Contents/Info.plist" <<P
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>org.droidferry.Droidferry</string>
+<key>CFBundleName</key><string>Droidferry</string>
+<key>CFBundleExecutable</key><string>Droidferry</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>${VERSION:-0.1.0}</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSDownloadsFolderUsageDescription</key><string>Droidferry saves files from your phone here.</string>
+<key>NSDesktopFolderUsageDescription</key><string>Droidferry copies files between your phone and the Desktop.</string>
+<key>NSDocumentsFolderUsageDescription</key><string>Droidferry copies files between your phone and Documents.</string>
+</dict></plist>
+P
+codesign --force --options runtime --sign "${SIGN_IDENTITY:--}" "$app"
+echo "Built $app"
+if [ "${ZIP:-0}" = 1 ]; then
+  zip="dist/Droidferry-${VERSION:-0.1.0}.zip"
+  rm -f "$zip"; ditto -c -k --keepParent "$app" "$zip"
+  echo "Built $zip"
+fi
