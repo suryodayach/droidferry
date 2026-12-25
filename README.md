@@ -2,6 +2,8 @@
 
 Android file transfer for Mac.
 
+![A phone folder shown as a grid of photo thumbnails, grouped by date](docs/grid.png)
+
 - Drop files on the menu bar icon to send them to the phone's Downloads folder
 - Drag recent screenshots, recordings and downloads out to your Mac
 - Browse the phone's storage and SD cards, with drag and drop both ways
@@ -34,6 +36,8 @@ agree. `adb` is not included in this repository or the app.
 
 A computer you approve for USB debugging can read files and install apps on the
 phone. Only approve your own, and turn USB debugging off when you are finished.
+
+![The setup guide, showing that a phone is plugged in with USB debugging off](docs/setup.png)
 
 ## Build
 

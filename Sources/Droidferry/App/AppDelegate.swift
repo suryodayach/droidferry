@@ -58,6 +58,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             w.styleMask = [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]
             w.setContentSize(NSSize(width: 1040, height: 660))
             w.isReleasedWhenClosed = false
+            // SwiftUI leaves "Untitled" until a phone name replaces it.
+            w.title = "Droidferry"
             w.delegate = self
             w.center()
             w.setFrameAutosaveName("Browser")
