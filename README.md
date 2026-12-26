@@ -57,6 +57,19 @@ Closing the window asks whether to quit or keep Droidferry running. It stays in 
 
 ![The setup guide, showing that a phone is plugged in with USB debugging off](docs/setup.png)
 
+## Uninstall
+
+Quit Droidferry, then drag it from Applications to the Trash. In Finder,
+**Go → Applications** opens that folder.
+
+To also remove its settings and the copy of adb it may have downloaded, paste this
+in Terminal:
+
+    rm -rf /Applications/Droidferry.app ~/Applications/Droidferry.app ~/Library/Application\ Support/Droidferry
+    defaults delete org.droidferry.Droidferry
+
+Nothing is installed on the phone. Turn USB debugging off there if you no longer need it.
+
 ## Build from source
 
 You only need this to work on Droidferry or to build it yourself. To use the app,
