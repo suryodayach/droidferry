@@ -17,8 +17,8 @@ cat > "$app/Contents/Info.plist" <<P
 <key>CFBundleExecutable</key><string>Droidferry</string>
 <key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>${VERSION:-0.1.2}</string>
-<key>CFBundleVersion</key><string>3</string>
+<key>CFBundleShortVersionString</key><string>${VERSION:-0.1.3}</string>
+<key>CFBundleVersion</key><string>4</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>NSHighResolutionCapable</key><true/>
 <key>CFBundleDocumentTypes</key><array><dict>
@@ -37,7 +37,7 @@ strip -S "$app/Contents/MacOS/Droidferry"
 codesign --force --options runtime --sign "${SIGN_IDENTITY:--}" "$app"
 echo "Built $app"
 if [ "${ZIP:-0}" = 1 ]; then
-  zip="dist/Droidferry-${VERSION:-0.1.2}.zip"
+  zip="dist/Droidferry-${VERSION:-0.1.3}.zip"
   rm -f "$zip"; ditto -c -k --keepParent "$app" "$zip"
   # The README's download link asks for this name, so every release needs both files.
   cp "$zip" dist/Droidferry.zip
