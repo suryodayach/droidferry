@@ -19,22 +19,29 @@ transfer does not leave a broken file behind.
 
 ## Install
 
+Paste this in Terminal. It downloads the newest version, puts it in Applications and opens it:
+
+    curl -fsSL https://raw.githubusercontent.com/suryodayach/droidferry/main/install.sh | bash
+
+Or install it by hand:
+
 1. [Download Droidferry.zip](https://github.com/suryodayach/droidferry/releases/latest/download/Droidferry.zip).
    This link always gives the newest version, for Apple Silicon and Intel Macs.
 2. Open the zip and move Droidferry to Applications.
 3. Open Droidferry.
 
-Droidferry is not checked by Apple, which needs a paid developer account, so macOS
-blocks it the first time:
+Installed by hand, macOS blocks Droidferry the first time. Apple has not checked the
+app, because that needs a paid developer account.
 
-1. Close the message that says it can't be verified.
+<img src="docs/not-opened.png" width="254" alt="The macOS message that says Droidferry was not opened, with the buttons Move to Trash and Done">
+
+1. Click **Done**, not Move to Trash.
 2. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
 3. Confirm with your password or Touch ID.
 
-If you prefer Terminal, this one command replaces those three steps. It tells macOS
-to skip its check for Droidferry only:
-
-    xattr -dr com.apple.quarantine /Applications/Droidferry.app
+The Terminal command does not get this message, because macOS only checks apps that a
+browser downloaded. Either way Apple has not checked the app, so the source is here to
+read, and you can build it yourself as shown below.
 
 ## Requirements
 
