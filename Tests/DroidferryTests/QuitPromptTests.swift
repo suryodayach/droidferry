@@ -8,7 +8,7 @@ final class QuitPromptTests: XCTestCase {
 
     func testClosingTheWindowAlwaysExplainsTheMenuBar() {
         XCTAssertEqual(QuitPrompt.detail(transfers: 0, sawDebugging: false, closingWindow: true),
-                       "You can keep Droidferry running and still drop files on its menu bar icon. Its Dock icon opens the window again.")
+                       "You can keep Droidferry running and still drop files on its Dock icon. Click the icon to open the window again.")
     }
 
     func testWarnsAboutRunningTransfers() {

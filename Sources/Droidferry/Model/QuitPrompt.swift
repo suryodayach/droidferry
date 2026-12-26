@@ -10,7 +10,7 @@ enum QuitPrompt {
         if transfers > 1 { lines.append("\(transfers) transfers are still running. Quitting stops them and removes the unfinished files.") }
         if closingWindow {
             lines.append(transfers > 0 ? "Keep Droidferry running to let them finish."
-                                       : "You can keep Droidferry running and still drop files on its menu bar icon. Its Dock icon opens the window again.")
+                                       : "You can keep Droidferry running and still drop files on its Dock icon. Click the icon to open the window again.")
         }
         if sawDebugging { lines.append(reminder) }
         return lines.isEmpty ? nil : lines.joined(separator: "\n\n")

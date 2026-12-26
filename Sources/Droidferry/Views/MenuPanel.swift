@@ -23,7 +23,7 @@ struct MenuPanel: View {
                 Label(m, systemImage: "exclamationmark.triangle").font(.caption).foregroundStyle(.red).onTapGesture { model.message = nil }
             }
             if model.devices.connection != nil {
-                Text("Drop files on the menu bar icon to send them to Downloads.").font(.caption).foregroundStyle(.secondary)
+                Text("Drop files on the Dock icon to send them to Downloads.").font(.caption).foregroundStyle(.secondary)
                 Divider()
                 Text("Recent on phone").font(.caption.bold()).foregroundStyle(.secondary)
                 if model.recents.isEmpty { Text("Nothing from the last 30 days").foregroundStyle(.secondary).font(.callout) }

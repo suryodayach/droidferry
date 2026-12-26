@@ -148,10 +148,15 @@ final class AppModel {
         if panel.runModal() == .OK { upload(panel.urls, to: browser.path) }
     }
 
-    /// Files dropped on the menu bar icon.
+    /// Files dropped on the Dock icon or the menu bar icon.
     func quickSend(_ urls: [URL]) {
-        guard let c = devices.connection else { message = "Connect a phone first."; return }
-        Task { await quickSend(urls, on: c) }
+        guard !urls.isEmpty else { return }
+        Task {
+            // A drop on the Dock icon can also start the app, which then needs a moment to find the phone.
+            for _ in 0..<25 where devices.connection == nil { try? await Task.sleep(for: .milliseconds(200)) }
+            guard let c = devices.connection else { message = "Connect a phone first."; return }
+            await quickSend(urls, on: c)
+        }
     }
 
     private func quickSend(_ urls: [URL], on c: Connection) async {

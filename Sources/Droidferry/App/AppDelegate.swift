@@ -11,6 +11,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var clickMonitor: Any?
     /// The dialog for closing the window has already asked.
     private var quitConfirmed = false
+    /// Files that arrived before launch finished: a drop on the Dock icon can also start the app.
+    private var openedEarly: [URL]? = []
 
     func applicationDidFinishLaunching(_ n: Notification) {
         menu = MainMenu(model); NSApp.mainMenu = menu.menu
@@ -32,6 +34,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             openGuide: { [weak self] in self?.closePopover(); self?.showBrowser(); self?.model.showGuide = true }))
         model.start()
         showBrowser()
+        if let early = openedEarly, !early.isEmpty { model.quickSend(early) }
+        openedEarly = nil
     }
 
     @objc private func togglePopover() { popover.isShown ? closePopover() : showPopover() }
@@ -84,6 +88,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         case 1: return true
         default: return false
         }
+    }
+
+    /// Files dropped on the Dock icon. With the window closed, the menu bar panel shows the progress.
+    func application(_ application: NSApplication, open urls: [URL]) {
+        let files = urls.filter(\.isFileURL)
+        guard openedEarly == nil else { openedEarly?.append(contentsOf: files); return }
+        model.quickSend(files)
+        if window?.isVisible != true { showPopover() }
     }
 
     func applicationShouldHandleReopen(_ s: NSApplication, hasVisibleWindows: Bool) -> Bool { showBrowser(); return true }

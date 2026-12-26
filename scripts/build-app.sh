@@ -21,6 +21,12 @@ cat > "$app/Contents/Info.plist" <<P
 <key>CFBundleVersion</key><string>3</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>NSHighResolutionCapable</key><true/>
+<key>CFBundleDocumentTypes</key><array><dict>
+<key>CFBundleTypeName</key><string>File to send to the phone</string>
+<key>CFBundleTypeRole</key><string>Viewer</string>
+<key>LSHandlerRank</key><string>None</string>
+<key>LSItemContentTypes</key><array><string>public.item</string><string>public.data</string><string>public.folder</string></array>
+</dict></array>
 <key>NSDownloadsFolderUsageDescription</key><string>Droidferry saves files from your phone here.</string>
 <key>NSDesktopFolderUsageDescription</key><string>Droidferry copies files between your phone and the Desktop.</string>
 <key>NSDocumentsFolderUsageDescription</key><string>Droidferry copies files between your phone and Documents.</string>
