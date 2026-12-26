@@ -17,6 +17,8 @@ final class DeviceStore {
     /// A phone macOS sees over USB that adb does not list.
     private(set) var unlisted: USBPhone?
     private(set) var isInstallingADB = false
+    /// A phone had USB debugging on at some point since the app opened, so quitting reminds about it.
+    @ObservationIgnored private(set) var sawDebugging = false
     /// The setup guide is open on top of another device's files.
     var isSettingUp = false
     var hiddenNotice: String?
@@ -84,6 +86,7 @@ final class DeviceStore {
         let missing = attached.filter { phone in !all.contains { $0.serial == phone.serial } }
         let phone = missing.first { !$0.debuggingOn } ?? missing.first
         if phone != unlisted { unlisted = phone }
+        if !phones.isEmpty || attached.contains(where: \.debuggingOn) { sawDebugging = true }
     }
 
     func locateADB() { adb = ADB.locate(custom: UserDefaults.standard.string(forKey: "adbPath")) }

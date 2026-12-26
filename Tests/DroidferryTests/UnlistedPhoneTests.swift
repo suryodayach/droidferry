@@ -33,6 +33,16 @@ final class UnlistedPhoneTests: XCTestCase {
         XCTAssertEqual(store.selected, "B"); XCTAssertNil(store.notice); XCTAssertFalse(store.isSettingUp)
     }
 
+    func testRemembersThatDebuggingWasOn() throws {
+        let store = DeviceStore()
+        store.note([try phone("B", debugging: false)]); XCTAssertFalse(store.sawDebugging)
+        store.apply([Device(serial: "emulator-5554", state: .ready, model: nil)], []); XCTAssertFalse(store.sawDebugging)
+        store.note([try phone("B", debugging: true)]); XCTAssertTrue(store.sawDebugging)
+        store.note([]); XCTAssertTrue(store.sawDebugging)
+        let listed = DeviceStore()
+        listed.apply([Device(serial: "B", state: .unauthorized, model: nil)], []); XCTAssertTrue(listed.sawDebugging)
+    }
+
     func testGuideShowsThePhone() throws {
         let saved = UserDefaults.standard.string(forKey: "phoneBrand")
         defer { UserDefaults.standard.set(saved, forKey: "phoneBrand") }

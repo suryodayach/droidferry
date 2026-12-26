@@ -9,6 +9,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private let popover = NSPopover()
     private var window: NSWindow?
     private var clickMonitor: Any?
+    /// The dialog for closing the window has already asked.
+    private var quitConfirmed = false
 
     func applicationDidFinishLaunching(_ n: Notification) {
         menu = MainMenu(model); NSApp.mainMenu = menu.menu
@@ -65,17 +67,30 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             w.setFrameAutosaveName("Browser")
             window = w
         }
-        NSApp.setActivationPolicy(.regular)
         window?.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
     }
 
-    func windowWillClose(_ n: Notification) { NSApp.setActivationPolicy(.accessory) }
+    /// Closing the window always asks, because the app goes on running without it.
+    func windowShouldClose(_ sender: NSWindow) -> Bool {
+        let detail = QuitPrompt.detail(transfers: model.transfers.activeCount, sawDebugging: model.devices.sawDebugging, closingWindow: true) ?? ""
+        switch Prompt.choose(QuitPrompt.title, detail: detail, buttons: ["Quit", "Keep Running", "Cancel"]) {
+        case 0:
+            quitConfirmed = true
+            // Terminating waits for transfers to stop, so the window closes first. It must not start
+            // from a block on the main queue: shutting down runs there, and would never get its turn.
+            NSApp.perform(#selector(NSApplication.terminate(_:)), with: nil, afterDelay: 0)
+            return true
+        case 1: return true
+        default: return false
+        }
+    }
+
     func applicationShouldHandleReopen(_ s: NSApplication, hasVisibleWindows: Bool) -> Bool { showBrowser(); return true }
 
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
-        if model.transfers.activeCount > 0 {
-            guard Prompt.confirm("Quit and stop transfers?", detail: "Unfinished files will be removed.", button: "Quit") else { return .terminateCancel }
+        if !quitConfirmed, let detail = QuitPrompt.detail(transfers: model.transfers.activeCount, sawDebugging: model.devices.sawDebugging, closingWindow: false) {
+            guard Prompt.confirm(QuitPrompt.title, detail: detail, button: "Quit") else { return .terminateCancel }
         }
         Task { await model.shutDown(); sender.reply(toApplicationShouldTerminate: true) }
         return .terminateLater

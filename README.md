@@ -36,6 +36,9 @@ agree. `adb` is not included in this repository or the app.
 
 A computer you approve for USB debugging can read files and install apps on the
 phone. Only approve your own, and turn USB debugging off when you are finished.
+Droidferry reminds you when you quit.
+
+Closing the window asks whether to quit or keep Droidferry running. It stays in the Dock and the menu bar.
 
 ![The setup guide, showing that a phone is plugged in with USB debugging off](docs/setup.png)
 
