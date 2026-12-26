@@ -2,18 +2,20 @@
 
 Android file transfer for Mac.
 
-![A phone folder shown as a grid of photo thumbnails, grouped by date](docs/grid.png)
+![Droidferry's first run, then a phone folder as a list and as a grid of photo thumbnails](docs/demo.gif)
 
-- Drop files on the menu bar icon to send them to the phone's Downloads folder
+- Drop files on the Dock icon to send them to the phone's Downloads folder
 - Drag recent screenshots, recordings and downloads out to your Mac
 - Browse the phone's storage and SD cards, with drag and drop both ways
 - See photos and videos as a grid of thumbnails, or everything as a list
 - Sort by name, date, size or kind, and group by kind, date or size
 - Press Space to preview a file without saving it
-- Drop an APK on the menu bar icon to install it
+- Drop an APK on the Dock icon to install it
 
 Files are copied under a temporary name and renamed once complete, so a cancelled
 transfer does not leave a broken file behind.
+
+![A phone folder shown as a grid of photo thumbnails, grouped by date](docs/grid.png)
 
 ## Install
 
