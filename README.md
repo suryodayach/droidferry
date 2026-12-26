@@ -17,16 +17,22 @@ transfer does not leave a broken file behind.
 
 ## Install
 
-Download the zip from Releases, open it and move Droidferry to Applications.
+1. [Download Droidferry.zip](https://github.com/suryodayach/droidferry/releases/latest/download/Droidferry.zip).
+   This link always gives the newest version, for Apple Silicon and Intel Macs.
+2. Open the zip and move Droidferry to Applications.
+3. Open Droidferry.
 
 Droidferry is not checked by Apple, which needs a paid developer account, so macOS
 blocks it the first time:
 
-1. Open Droidferry, then close the message that says it can't be verified.
+1. Close the message that says it can't be verified.
 2. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
 3. Confirm with your password or Touch ID.
 
-You can also build it yourself, as shown below.
+If you prefer Terminal, this one command replaces those three steps. It tells macOS
+to skip its check for Droidferry only:
+
+    xattr -dr com.apple.quarantine /Applications/Droidferry.app
 
 ## Requirements
 
@@ -42,7 +48,10 @@ Closing the window asks whether to quit or keep Droidferry running. It stays in 
 
 ![The setup guide, showing that a phone is plugged in with USB debugging off](docs/setup.png)
 
-## Build
+## Build from source
+
+You only need this to work on Droidferry or to build it yourself. To use the app,
+follow Install above.
 
     scripts/build-app.sh                       # dist/Droidferry.app
     UNIVERSAL=1 ZIP=1 scripts/build-app.sh     # Apple Silicon and Intel, zipped to share

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds dist/Droidferry.app. UNIVERSAL=1 adds Intel. ZIP=1 also makes a file to share. SIGN_IDENTITY signs for distribution.
+# Builds dist/Droidferry.app. UNIVERSAL=1 adds Intel. ZIP=1 also makes the two zips a release needs. SIGN_IDENTITY signs for distribution.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 flags=(-c release); [ "${UNIVERSAL:-0}" = 1 ] && flags+=(--arch arm64 --arch x86_64)
@@ -33,5 +33,7 @@ echo "Built $app"
 if [ "${ZIP:-0}" = 1 ]; then
   zip="dist/Droidferry-${VERSION:-0.1.2}.zip"
   rm -f "$zip"; ditto -c -k --keepParent "$app" "$zip"
-  echo "Built $zip"
+  # The README's download link asks for this name, so every release needs both files.
+  cp "$zip" dist/Droidferry.zip
+  echo "Built $zip and dist/Droidferry.zip"
 fi
